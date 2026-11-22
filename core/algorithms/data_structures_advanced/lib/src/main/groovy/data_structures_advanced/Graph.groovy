@@ -34,13 +34,23 @@ class Graph {
         return true
     }
 
+    // Manual lookup: the adjacency is scanned element by element.
+    private static boolean hasNeighbor(List<Integer> neighbors, Integer label) {
+        for (int index = 0; index < neighbors.size(); index++) {
+            if (neighbors.get(index) == label) {
+                return true
+            }
+        }
+        return false
+    }
+
     boolean addEdge(Integer u, Integer v) {
         GraphNode vertexU = findVertex(u)
         if (vertexU == null || findVertex(v) == null) {
             return false
         }
         List<Integer> neighbors = vertexU.neighbors
-        if (neighbors.contains(v)) {
+        if (hasNeighbor(neighbors, v)) {
             return true
         }
         int position = 0
@@ -57,7 +67,7 @@ class Graph {
         if (vertexU == null || findVertex(v) == null) {
             return false
         }
-        return vertexU.neighbors.contains(v)
+        return hasNeighbor(vertexU.neighbors, v)
     }
 
     List<Integer> getNeighbors(Integer u) {
