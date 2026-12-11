@@ -13,6 +13,7 @@ Los módulos de esta fase trabajan sobre `List<Integer>`, el tipo de colección 
 | [`naive_sort/`](naive_sort/) | [05_Naive_Sort](https://yorche3.github.io/programming_languages/core/algorithms/05_Naive_Sort/) | `./gradlew test` + Spock | 3 | ✅ |
 | [`data_structures_basics/`](data_structures_basics/) | [06_Data_Structures_Basics](https://yorche3.github.io/programming_languages/core/algorithms/06_Data_Structures_Basics/) | `./gradlew test` + Spock | 3 | ✅ |
 | [`data_structures_advanced/`](data_structures_advanced/) | [07_Data_Structures_Advanced](https://yorche3.github.io/programming_languages/core/algorithms/07_Data_Structures_Advanced/) | `./gradlew test` + Spock | 3 | ✅ |
+| [`efficient_sort/`](efficient_sort/) | [08_Efficient_Sort](https://yorche3.github.io/programming_languages/core/algorithms/08_Efficient_Sort/) | `./gradlew test` + Spock | 8 | ✅ |
 
 ---
 
@@ -53,7 +54,7 @@ algorithms/
             │   └── Queue.groovy         # Cola (enqueue, dequeue, front, isEmpty, size)
             └── test/groovy/data_structures_basics/
                 └── DataStructuresBasicsTest.groovy # Specs Spock para LinkedList, Stack y Queue
-└── data_structures_advanced/            # 07_Data_Structures_Advanced
+├── data_structures_advanced/            # 07_Data_Structures_Advanced
     ├── settings.gradle
     ├── gradle.properties
     ├── .gitignore / .gitattributes
@@ -72,6 +73,22 @@ algorithms/
             │   └── Graph.groovy         # Grafo dirigido con registro enlazado canónico
             └── test/groovy/data_structures_advanced/
                 └── DataStructuresAdvancedTest.groovy # Specs Spock para TreeNode, BinaryTree y Graph
+└── efficient_sort/                      # 08_Efficient_Sort
+    ├── settings.gradle
+    ├── gradle.properties
+    ├── .gitignore / .gitattributes
+    ├── gradlew / gradlew.bat
+    ├── gradle/
+    │   ├── libs.versions.toml
+    │   └── wrapper/
+    └── lib/
+        ├── build.gradle
+        └── src/
+            ├── main/groovy/efficient_sort/
+            │   ├── EfficientSort.groovy # quickSort, mergeSort, heapSort, redBlackTreeSort
+            │   └── RedBlackNode.groovy  # Nodo LLRB propio (key, count, red, left, right)
+            └── test/groovy/efficient_sort/
+                └── EfficientSortTest.groovy # Specs Spock de orden, propiedad, ausencia e invariantes
 ```
 
 ---
@@ -110,6 +127,10 @@ cd data_structures_basics
 
 # Data Structures Advanced Tests
 cd data_structures_advanced
+./gradlew test
+
+# Efficient Sort Tests
+cd efficient_sort
 ./gradlew test
 ```
 
