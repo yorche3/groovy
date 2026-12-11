@@ -143,6 +143,27 @@ class EfficientSortTest extends Specification {
         }
     }
 
+    def "siftDown rejects invalid bounds without mutating the array"() {
+        expect:
+        [[0, 0], [5, 0], [4, -1], [2, 2]].each { List<Integer> bounds ->
+            int n = bounds[0]
+            int root = bounds[1]
+            int[] target = toArray([4, 2, 1, 3])
+            EfficientSort.siftDown(target, n, root)
+            assert (target as List<Integer>) == [4, 2, 1, 3] :
+                    "siftDown should leave the array untouched for n=${n}, root=${root}"
+        }
+        int[] valid = toArray([1, 5, 3])
+        EfficientSort.siftDown(valid, 3, 0)
+        assert isMaxHeap(valid, 3) : "siftDown should repair a valid call"
+    }
+
+    def "heapBuild tolerates absent input"() {
+        expect:
+        EfficientSort.heapBuild(null)
+        true
+    }
+
     private static int blackHeight(RedBlackNode node, String message) {
         if (node == null) {
             return 1
@@ -201,7 +222,6 @@ class EfficientSortTest extends Specification {
                 assert root != null : "llrbInsert should return a root in ${message}"
                 root.red = false
                 inserted << value
-                assert !root.red : "tree should have a black root in ${message}"
                 assertBst(root, null, null, message)
                 blackHeight(root, message)
                 assert totalCount(root) == inserted.size() : "tree counters should add up to the insertions in ${message}"
